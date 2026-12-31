@@ -1,1 +1,199 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه دعوت کوچولوی صورتی 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg,#ffc1dc,#ff80b5);
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 28px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 35px #b84d7b55;
+}
+
+h1 {
+  color: #e84d91;
+}
+
+p {
+  color: #666;
+  line-height: 2;
+}
+
+label {
+  display: block;
+  text-align: right;
+  margin: 17px 0 7px;
+  color: #a8326b;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #f3a5c7;
+  border-radius: 12px;
+  font: inherit;
+  direction: rtl;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button {
+  flex: 1;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.yes {
+  background: #e84d91;
+  color: white;
+}
+
+.no {
+  background: #f7e6ee;
+  color: #8a4263;
+}
+
+#result {
+  color: #c43d7d;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.small {
+  font-size: 12px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<h1>یه دعوت کوچولوی صورتی 💗</h1>
+
+<p>
+چند تا سؤال کوچولو دارم؛
+دوست داری جواب بدی؟ 🌸
+</p>
+
+<label>۱. غذای مورد علاقه‌ات چیه؟ 🍕</label>
+<input id="food" placeholder="مثلاً پیتزا">
+
+<label>۲. از چه رنگی خوشت میاد؟ 🎨</label>
+<input id="color" placeholder="مثلاً صورتی، آبی، مشکی">
+
+<label>۳. آیا از من خوشت میاد؟ 💗</label>
+<input id="like" placeholder="نظرت رو صادقانه بگو">
+
+<label>۴. اگه دوست داشتی، شمارت رو بنویس 📱</label>
+<input id="phone" type="tel" placeholder="شماره تلفن (اختیاری)">
+
+<label>۵. هر نظر یا حرفی داری بنویس 💌</label>
+<textarea id="message" placeholder="هرچی دوست داری بگو..."></textarea>
+
+<div class="buttons">
+
+<button class="yes" id="yesBtn" onclick="reply(true)">
+آره، خوشحال می‌شم 💗
+</button>
+
+<button class="no" id="noBtn" onclick="reply(false)">
+نه، ممنون
+</button>
+
+</div>
+
+<p id="result"></p>
+
+<p class="small">
+همه سؤال‌ها اختیاری هستن و هر انتخابی محترمه. 💗
+</p>
+
+</main>
+
+<script>
+
+let yesSize = 1;
+let noSize = 1;
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+  yesSize = Math.min(yesSize + 0.08, 1.4);
+  noSize = Math.max(noSize - 0.08, 0.7);
+
+  document.getElementById("yesBtn").style.transform =
+    `scale(${yesSize})`;
+
+  document.getElementById("noBtn").style.transform =
+    `scale(${noSize})`;
+});
+
+function reply(accepted) {
+
+  const response = {
+    accepted: accepted,
+    food: document.getElementById("food").value.trim(),
+    color: document.getElementById("color").value.trim(),
+    like: document.getElementById("like").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    message: document.getElementById("message").value.trim(),
+    date: new Date().toISOString()
+  };
+
+  const saved = JSON.parse(
+    localStorage.getItem("pinkReplies") || "[]"
+  );
+
+  saved.push(response);
+
+  localStorage.setItem(
+    "pinkReplies",
+    JSON.stringify(saved)
+  );
+
+  document.getElementById("result").textContent =
+    accepted
+    ? "ممنون از وقتی که گذاشتی! 💗"
+    : "ممنون که صادقانه نظرت رو گفتی. انتخابت محترمه.";
+}
+
+</script>
+
+</body>
+</html>
